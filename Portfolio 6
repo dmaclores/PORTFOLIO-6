@@ -1,0 +1,78 @@
+Created by: Dan Mark Anthony C. Clores
+Course Reference: Python for Everybody (Chapter 8 - Lists)
+
+Program Description
+This program acts as an interactive data collection system that allows a user to input multiple distinct numeric expenses into a single sequence tracking list. It uses built-in mathematical list aggregation operators to summarize the entries. It also demonstrates how to take a raw string sentence, use .split() to parse it into an array of words, and isolate target items by indexing.
+
+Concepts Applied from Chapter 8:
+List Collections: Storing an ordered sequence of elements inside a mutable object structure.
+The .append() Method: Dynamically modifying and growing a list constant by attaching new objects to its tail.
+Built-in List Functions: Utilizing sum() to aggregate all numeric data elements in one step without manual loop counters.
+String Splitting (.split()): Converting an unstructured space-delimited string sequence into an accessible list of words.
+
+expenses_list = list() 
+
+print("=== Part 1: Interactive Accumulation ===")
+print("Enter expense amounts in PHP. Type 'done' to stop calculations.")
+
+while True:
+    user_input = input("Enter expense: ")
+    
+    
+    if user_input.lower() == 'done':
+        break
+        
+   
+    expense_value = float(user_input)
+    expenses_list.append(expense_value)
+
+
+total_cost = sum(expenses_list)
+
+print("\n--- Current Tracker State ---")
+print("Recorded Items List:", expenses_list)
+print("Total Summed Costs : PHP", total_cost)
+
+
+
+print("\n=== Part 2: String Parsing with Split ===")
+
+
+log_memo = "Student Name Dan_Mark_Anthony Balance Checked"
+
+
+memo_words = log_memo.split()
+
+print("Raw Sentence :", log_memo)
+print("Parsed Words :", memo_words)
+
+
+student_identifier = memo_words[2]
+
+
+
+print("\n========== Financial Summary ==========")
+print("Account Holder :", student_identifier)
+print("Total Expenses : PHP", total_cost)
+print("=======================================")
+=== Part 1: Interactive Accumulation ===
+Enter expense amounts in PHP. Type 'done' to stop calculations.
+Enter expense:  2500
+Enter expense:  567
+Enter expense:  876
+Enter expense:  238
+Enter expense:  409
+Enter expense:  done
+
+--- Current Tracker State ---
+Recorded Items List: [2500.0, 567.0, 876.0, 238.0, 409.0]
+Total Summed Costs : PHP 4590.0
+
+=== Part 2: String Parsing with Split ===
+Raw Sentence : Student Name Dan_Mark_Anthony Balance Checked
+Parsed Words : ['Student', 'Name', 'Dan_Mark_Anthony', 'Balance', 'Checked']
+
+========== Financial Summary ==========
+Account Holder : Dan_Mark_Anthony
+Total Expenses : PHP 4590.0
+=======================================
